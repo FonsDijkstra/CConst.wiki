@@ -13,12 +13,12 @@ Annotating a method with the Const attribute declares it as a pure function. The
         [Const]
         int f()
         {
-            i = 3; // diagnostic CConst1 will be reported
-            return i;
+            i = 3; // reports diagnostic CConst1
+            return 0;
         }
     }
     ```
-* **CConst2**: a pure function may not call a non-pure function
+* **CConst2**: A pure function may not call a non-pure function.
     ```c#
     using FonsDijkstra.CConst;
     
@@ -29,8 +29,8 @@ Annotating a method with the Const attribute declares it as a pure function. The
         [Const]
         int f()
         {
-            g(); // diagnostic CConst2 will be reported
-            return i;
+            g(); // reports diagnostic CConst2
+            return 0;
         }
 
         void g()
@@ -39,8 +39,28 @@ Annotating a method with the Const attribute declares it as a pure function. The
         }
     }
     ```
-* **CConst51**: An interface implementation of a pure function must be a pure function itself.
+* **CConst51**: An override of a pure function must be a pure function itself.
+    ```C#
+    using FonsDijkstra.CConst;
+    
+    class A
+    {
+        [Const]
+        public abstract bool f();
+    }
+
+    class B : A
+    {
+        public override bool f() // reports diagnostic CConst51
+        {
+            return false;
+        }
+    }
+    ```
+* **CConst52**: An interface implementation of a pure function must be a pure function itself.
     ```c#
+    using FonsDijkstra.CConst;
+    
     interface I
     {
         [Const]
@@ -49,10 +69,9 @@ Annotating a method with the Const attribute declares it as a pure function. The
 
     class C : I
     {
-        public bool f() // diagnostic CConst51 is reported
+        public bool f() // reports diagnostic CConst52
         {
             return false;
         }
     }
     ```
-
