@@ -4,5 +4,6 @@ Annotating a method with the Const attribute declares it as a pure function. The
 
 * Const1: a pure function may not contain an assignment to a non-local variable.
 
-`class C {
-}`
+    class C
+    {
+    }
